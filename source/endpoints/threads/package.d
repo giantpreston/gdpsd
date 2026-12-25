@@ -19,7 +19,7 @@ enum pageSize = 10;
 enum messagePageSize = 50;
 enum requestTtl = 14 * 24 * 60 * 60;
 enum systemAccountID = 71;
-enum systemAccountName = "GDPSnode Notifications";
+enum systemAccountName = "GDPSD Notifications";
 
 struct ThreadAuth
 {

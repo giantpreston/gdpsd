@@ -139,7 +139,7 @@ Config loadConfig()
     result.newsVersion = env("NEWS_VERSION", "5");
     foreach (ch; result.newsVersion)
         if (ch < '0' || ch > '9') throw new Exception("NEWS_VERSION must be a non-negative integer");
-    result.motd = env("MOTD", "A GDPSnode Private Server.");
+    result.motd = env("MOTD", "A GDPSD Private Server.");
     result.icon = env("ICON", "https://raw.githubusercontent.com/Kingminer7/gdps-switcher/refs/heads/main/resources/gdlogo.png");
     result.proglang = env("PROGLANG", "js");
     result.dashboard.path = normalizePath(env("DASHBOARD_PATH"));

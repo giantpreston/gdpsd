@@ -26,7 +26,7 @@ At startup, `source/runtime/app.d` loads `.env` if present, then `source/runtime
 | `SONG_BASE_URL` | Public server URL plus `/songs` | Base URL used for custom song links. Set it when songs are hosted separately, for example on a CDN. |
 | `NEWS_VERSION` | `5` | Starting news version for a newly initialized database. Existing databases retain their stored version; saving changed articles increments it. |
 | `MAX_AUDIO_FILESIZE` | `100` | Maximum combined size of songs and SFX used by a level, in MiB. Applies to level uploads and the `getGJAudioFilesize.php` query endpoint; set to `0` to disallow audio. |
-| `MOTD` | `A GDPSnode Private Server.` | Legacy default message returned by the server for the GDPS Switcher mod. |
+| `MOTD` | `A GDPSD Private Server.` | Legacy default message returned by the server for the GDPS Switcher mod. |
 | `ICON` | [Default GDPS Switcher Icon] | Server icon URL for GDPS Switcher in the format of an image. |
 | `PROGLANG` | `js` | Legacy protocol value advertised through the GDPS Switcher endpoint. This isn't part of the GDPS Switcher protocol, but is sent anyway by the server. |
 | `webhook` | Built-in placeholder URL | Optional Discord webhook target for server notifications. This key is lowercase in `.env.example` and in the loader. |

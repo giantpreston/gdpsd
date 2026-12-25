@@ -42,7 +42,7 @@ private alias SignalHandler = extern(C) nothrow @nogc void function(int);
 private __gshared SignalHandler previousSigint;
 private __gshared SignalHandler previousSigterm;
 private enum versionString = "6.2R";
-private enum versionUrl = "https://raw.githubusercontent.com/giantpreston/gdpsnode/refs/heads/main/version.txt";
+private enum versionUrl = "https://raw.githubusercontent.com/giantpreston/GDPSD/refs/heads/main/version.txt";
 
 private void logInfo(Args...)(Args args)
 {
@@ -321,11 +321,11 @@ private void checkForUpdates()
         if (latestVersion.length && latestVersion != versionString) {
             stderr.writeln("\x1b[1;31m⚠ This server is outdated (v", versionString,
                 "). Latest version: v", latestVersion, ". Run 'git pull' to update!\x1b[0m");
-            warningWebhook("The GDPS is outdated. Please update the GDPS: https://github.com/GiantPreston/GDPSnode");
+            warningWebhook("The GDPS is outdated. Please update the GDPS: https://github.com/GiantPreston/GDPSD");
         }
     } catch (Throwable error) {
         stderr.writeln("\x1b[1;33m⚠ Could not check for updates: ", error.msg, "\x1b[0m");
-        warningWebhook("Failed to check for updates. The GDPS may be outdated. Please manually check for updates: https://github.com/GiantPreston/GDPSnode");
+        warningWebhook("Failed to check for updates. The GDPS may be outdated. Please manually check for updates: https://github.com/GiantPreston/GDPSD");
     }
 }
 

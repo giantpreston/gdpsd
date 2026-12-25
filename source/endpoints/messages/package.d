@@ -56,9 +56,9 @@ private void downloadMessage(HTTPServerRequest request, HTTPServerResponse respo
             username = profile.get("userName", "");
             profileID = integer(profile.get("accountID", "0"));
         } else if (integer(message.get("accID", "0")) == 71 &&
-            message.get("userName", "") == "GDPSnode Notifications" &&
+            message.get("userName", "") == "GDPSD Notifications" &&
             message.get("subject", "") == "V2VsY29tZSB0byBHRFBTbm9kZSE=") {
-            username = "GDPSnode Notifications";
+            username = "GDPSD Notifications";
             profileID = 71;
         } else {
             return text(response, "-1");
@@ -119,9 +119,9 @@ private void getMessages(HTTPServerRequest request, HTTPServerResponse response)
                 username = profile.get("userName", "");
                 profileID = integer(profile.get("accountID", "0"));
             } else if (integer(message.get("accID", "0")) == 71 &&
-                message.get("userName", "") == "GDPSnode Notifications" &&
+                message.get("userName", "") == "GDPSD Notifications" &&
                 message.get("subject", "") == "V2VsY29tZSB0byBHRFBTbm9kZSE=") {
-                username = "GDPSnode Notifications";
+                username = "GDPSD Notifications";
                 profileID = 71;
             } else {
                 continue;

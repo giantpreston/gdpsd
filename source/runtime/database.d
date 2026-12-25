@@ -107,8 +107,8 @@ private void migrateSchema()
         if (connection.changes > 0)
             connection.execute("UPDATE dashboard_news_settings SET version=version+1 WHERE id=1");
         connection.execute(`INSERT OR IGNORE INTO dashboard_news(newsID,publishDate,title,body)
-            VALUES(1,?,?,?)`, "October 10, 2026", "Welcome to your new GDPSnode server!",
-            "Welcome to the best alternative to PHP in the GDPS World! GDPSnode is made so you can use it and have fun with your community without the hassle of Apache/Nginx and PHP. I hope you'll love it, check your dashboard for more important settings and have fun! <3");
+            VALUES(1,?,?,?)`, "October 10, 2026", "Welcome to your new GDPSD server!",
+            "Welcome to the best alternative to PHP in the GDPS World! Built based on GDPSnode, GDPSD is made so you can use it to have fun with your community without the hassle of Apache/Nginx and PHP. I hope you'll love it, check your dashboard for more important settings and have fun! <3");
 
         auto legacy = connection.execute(`SELECT 1 FROM sqlite_master WHERE type='table' AND name='dashboard_news_image_redirects'`);
         if (!legacy.empty) {

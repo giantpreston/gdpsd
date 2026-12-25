@@ -11,7 +11,7 @@ enum PAGE_SIZE = 10;
 enum MESSAGE_PAGE_SIZE = 50;
 enum REQUEST_TTL_SECONDS = 14 * 24 * 60 * 60;
 enum SYSTEM_ACCOUNT_ID = 71;
-enum SYSTEM_ACCOUNT_NAME = "GDPSnode Notifications";
+enum SYSTEM_ACCOUNT_NAME = "GDPSD Notifications";
 
 long parseInteger(string value, long fallback = 0)
 {

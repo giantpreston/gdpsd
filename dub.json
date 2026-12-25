@@ -13,6 +13,7 @@
   "dflags": ["-d"],
   "dependencies": {
     "vibe-d": "~>0.10",
+    "vibe-core": "~>2.15.0",
     "d2sqlite3": "~>1.0"
   },
   "subConfigurations": {
@@ -29,9 +30,22 @@
       "lflags-windows": ["/LIBPATH:.dub/sqlite-link"]
     },
     {
-      "name": "cross",
+      "name": "cross-linux",
       "targetType": "executable",
-      "mainSourceFile": "source/runtime/app.d"
+      "mainSourceFile": "source/runtime/app.d",
+      "subConfigurations": {
+        "d2sqlite3": "without-lib",
+        "vibe-core": "select"
+      }
+    },
+    {
+      "name": "cross-windows",
+      "targetType": "executable",
+      "mainSourceFile": "source/runtime/app.d",
+      "subConfigurations": {
+        "d2sqlite3": "without-lib",
+        "vibe-core": "select"
+      }
     }
   ],
   "versions": ["VibeDefaultMain"]

@@ -18,10 +18,10 @@ GDPSD is a complete Geometry Dash private server backend written in D. It includ
 
 ## Documentation
 
-- The GDPSD Documentation is now also available at the [GitHub Wiki](https://github.com/giantpreston/gdpsnode/wiki) page!
+- The GDPSD Documentation is now also available at the [GitHub Wiki](https://github.com/giantpreston/GDPSD/wiki) page!
 
 ## Useful Plugins (add-ons)
-- [[ndrnmnk/gdpsnode-compat](https://github.com/ndrnmnk/gdpsnode-compat)]: A legacy plugin for GDPSnode servers that adds support for older Geometry Dash versions
+- [[ndrnmnk/GDPSD-compat](https://github.com/ndrnmnk/gdpsnode-compat)]: "A plugin for gdpsnode to let it work with old versions of Geometry Dash"
 
 ## Quick start
 
@@ -46,6 +46,32 @@ http://localhost:10000/dashboard/
 ```
 
 The default port is 10000. You can override it in the environment via `.env` or in the config object.
+
+## Build scripts
+
+The scripts build x86_64 releases into `build/<target>/`, leaving any executable in the repository root untouched. DUB downloads missing project dependencies automatically.
+
+Windows PowerShell:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Target native
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Target linux-x86_64
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1 -Target windows-x86_64
+```
+
+Linux:
+
+```sh
+bash scripts/build.sh --target native
+bash scripts/build.sh --target linux-x86_64
+bash scripts/build.sh --target windows-x86_64
+```
+
+`native` selects the host OS. Native builds use DMD when available, otherwise LDC2. Cross-compilation requires LDC2, a target C compiler, and a target sysroot containing compatible SQLite, OpenSSL, and zlib libraries. Set `LDC_CC` and `LDC_SYSROOT`; optionally set `LDC2` and `LDC_TARGET_TRIPLE` to select the compiler executable or target triple. Windows-to-Linux builds require a manually configured Linux sysroot; the script does not provide one.
+
+Cross profiles use Vibe's portable `select` event loop so DUB can resolve them on either host OS; native builds use the host's default event loop.
+
+Toolchain installation is opt-in: use `-InstallToolchain` on Windows or `--install-toolchain` on Linux. The scripts ask before installing. Windows installation can install LDC2; Linux installation uses apt, dnf, or pacman for DUB, LDC2, and (for Windows cross-builds) MinGW. The target sysroot and its development libraries must still be configured separately.
 
 ## How GDPSD is structured
 

@@ -106,7 +106,12 @@ try {
             "-mtriple=$triple", "-gcc=`"$targetCC`"", "-L--sysroot=`"$sysroot`"",
             '-L-lsqlite3', '-L-lssl', '-L-lcrypto', '-L-lz'
         )
-        if ($Target -eq 'windows-x86_64') { $flags += @('-L-lws2_32', '-L-lcrypt32') }
+        if ($Target -eq 'windows-x86_64') {
+            $flags += @('-L-lws2_32', '-L-lcrypt32')
+            $config = 'cross-windows'
+        } else {
+            $config = 'cross-linux'
+        }
         if ($oldDflags) { $flags += $oldDflags }
         $env:DFLAGS = $flags -join ' '
     } else {
@@ -120,22 +125,14 @@ try {
 
     $output = Join-Path $root (Join-Path 'build' $Target)
     New-Item -ItemType Directory -Force -Path $output | Out-Null
-    $args = @(
-        'build', '--config=' + $(if ($crossCompile) { 'cross' } else { 'application' }),
+    $dubArgs = @(
+        'build', '--config=' + $(if ($crossCompile) { $config } else { 'application' }),
         '--compiler=' + $compiler, '--arch=x86_64', '--build=release', '--dest=' + $output
     )
     if ($crossCompile) {
-        $coreConfig = if ($Target -eq 'linux-x86_64') { 'epoll' } else { 'winapi' }
-        $tlsConfig = if ($Target -eq 'linux-x86_64') { 'openssl' } else { 'openssl-3.0' }
-        $args += @(
-            '--override-config=d2sqlite3/without-lib',
-            '--override-config=vibe-core/' + $coreConfig,
-            '--override-config=vibe-stream:tls/' + $tlsConfig,
-            '--override-config=openssl/library-manual-link',
-            '--override-config=openssl-static/none'
-        )
+        $dubArgs += '--override-config=vibe-stream:tls/openssl-3.0'
     }
-    & $dub.Source @args
+    & $dub.Source @dubArgs
     if ($LASTEXITCODE -ne 0) { throw "DUB build failed with exit code $LASTEXITCODE." }
 
     $expectedName = if ($Target -eq 'windows-x86_64') { 'gdpsd.exe' } else { 'gdpsd' }

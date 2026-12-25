@@ -102,7 +102,7 @@ private void registerAccount(HTTPServerRequest request, HTTPServerResponse respo
             addMessage(threadID,SYSTEM_ACCOUNT_ID,encode("All set up! Your server is now ready to go."));
             addMessage(threadID,SYSTEM_ACCOUNT_ID,encode("Since you're the first account, you've been granted Moderator permissions."));
             addMessage(threadID,SYSTEM_ACCOUNT_ID,encode("To activate your Moderator abilities, open Settings in the Main Menu, go to the Help section, and click on the REQ button!"));
-            addMessage(threadID,SYSTEM_ACCOUNT_ID,encode("Consider checking console for any warnings or errors and revise your environment variables to configure your server to your liking. Have fun with GDPSnode! <3"));
+            addMessage(threadID,SYSTEM_ACCOUNT_ID,encode("Consider checking console for any warnings or errors and revise your environment variables to configure your server to your liking. Have fun with GDPSD! <3"));
             execute("UPDATE profiles SET modLevel=2 WHERE accountID=?",newAccount);
         }
         execute("COMMIT");

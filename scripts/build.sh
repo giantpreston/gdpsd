@@ -77,6 +77,10 @@ need_install=false
 command -v dub >/dev/null 2>&1 || need_install=true
 if "$cross_compile"; then
     command -v "${LDC2:-ldc2}" >/dev/null 2>&1 || need_install=true
+    if [[ "$target" == "windows-x86_64" ]]; then
+        target_cc="${LDC_CC:-x86_64-w64-mingw32-gcc}"
+        command -v "$target_cc" >/dev/null 2>&1 || need_install=true
+    fi
 elif ! command -v dmd >/dev/null 2>&1 && ! command -v ldc2 >/dev/null 2>&1; then
     need_install=true
 fi
@@ -125,6 +129,11 @@ if "$cross_compile"; then
     }
 
     triple="${LDC_TARGET_TRIPLE:-}"
+    if [[ "$target" == "linux-x86_64" ]]; then
+        config="cross-linux"
+    else
+        config="cross-windows"
+    fi
     if [[ -z "$triple" ]]; then
         if [[ "$target" == "linux-x86_64" ]]; then
             triple="x86_64-unknown-linux-gnu"
@@ -132,21 +141,8 @@ if "$cross_compile"; then
             triple="x86_64-w64-windows-gnu"
         fi
     fi
-    config="cross"
     dub_args=(build "--config=$config" "--compiler=$compiler" "--arch=x86_64" "--dest=$root/build/$target")
-    tls_config="openssl-3.0"
-    core_config="winapi"
-    if [[ "$target" == "linux-x86_64" ]]; then
-        tls_config="openssl"
-        core_config="epoll"
-    fi
-    dub_args+=(
-        "--override-config=d2sqlite3/without-lib"
-        "--override-config=vibe-core/$core_config"
-        "--override-config=vibe-stream:tls/$tls_config"
-        "--override-config=openssl/library-manual-link"
-        "--override-config=openssl-static/none"
-    )
+    dub_args+=("--override-config=vibe-stream:tls/openssl-3.0")
     export DFLAGS="${DFLAGS:+$DFLAGS }-O -release -boundscheck=off -mtriple=$triple -gcc=\"$target_cc\" -L--sysroot=\"$sysroot\" -L-lsqlite3 -L-lssl -L-lcrypto -L-lz"
     if [[ "$target" == "windows-x86_64" ]]; then
         export DFLAGS="$DFLAGS -L-lws2_32 -L-lcrypt32"
