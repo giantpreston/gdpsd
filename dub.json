@@ -1,0 +1,38 @@
+{
+  "name": "gdpsd",
+  "description": "GDPSD Geometry Dash private server backend",
+  "authors": ["GDPSD contributors"],
+  "copyright": "Copyright (c) GDPSD contributors",
+  "license": "MIT",
+  "targetType": "executable",
+  "targetName": "gdpsd",
+  "mainSourceFile": "source/runtime/app.d",
+  "sourcePaths": ["source/runtime", "source/endpoints"],
+  "importPaths": ["source", "source/runtime"],
+  "stringImportPaths": ["source/runtime"],
+  "dflags": ["-d"],
+  "dependencies": {
+    "vibe-d": "~>0.10",
+    "d2sqlite3": "~>1.0"
+  },
+  "subConfigurations": {
+    "d2sqlite3": "all-included"
+  },
+  "configurations": [
+    {
+      "name": "application",
+      "targetType": "executable",
+      "mainSourceFile": "source/runtime/app.d",
+      "preBuildCommands-windows": [
+        "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/prepare-sqlite-link.ps1"
+      ],
+      "lflags-windows": ["/LIBPATH:.dub/sqlite-link"]
+    },
+    {
+      "name": "cross",
+      "targetType": "executable",
+      "mainSourceFile": "source/runtime/app.d"
+    }
+  ],
+  "versions": ["VibeDefaultMain"]
+}
